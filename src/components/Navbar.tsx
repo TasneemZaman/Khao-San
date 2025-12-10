@@ -41,12 +41,12 @@ export function Navbar() {
 
         {/* Right Navigation */}
         <nav className="hidden md:flex items-center gap-8">
-          <a
-            href="/#about"
+          <Link
+            to="/about"
             className="font-body text-foreground hover:text-muted-foreground transition-colors text-sm uppercase tracking-wider"
           >
             About
-          </a>
+          </Link>
           <a
             href="tel:+8801234567890"
             className="font-body text-foreground hover:text-muted-foreground transition-colors text-sm uppercase tracking-wider"
@@ -80,13 +80,13 @@ export function Navbar() {
               >
                 Visit
               </Link>
-              <a
-                href="/#about"
+              <Link
+                to="/about"
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="font-body text-foreground hover:text-muted-foreground transition-colors py-2 text-lg uppercase tracking-wider"
               >
                 About
-              </a>
+              </Link>
               <a
                 href="tel:+8801234567890"
                 onClick={() => setIsMobileMenuOpen(false)}
