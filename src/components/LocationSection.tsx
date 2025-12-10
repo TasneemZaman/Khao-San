@@ -32,10 +32,10 @@ export function LocationSection() {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section id="location" className="py-24 bg-secondary text-secondary-foreground relative overflow-hidden">
+    <section id="location" className="py-24 bg-primary text-primary-foreground relative overflow-hidden">
       {/* Decorative Elements */}
-      <div className="absolute top-0 left-0 w-72 h-72 bg-primary/10 rounded-full blur-3xl" />
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
+      <div className="absolute top-0 left-0 w-72 h-72 bg-secondary/20 rounded-full blur-3xl" />
+      <div className="absolute bottom-0 right-0 w-96 h-96 bg-secondary/10 rounded-full blur-3xl" />
       
       <div className="container mx-auto px-4 relative z-10">
         <div ref={ref} className="grid lg:grid-cols-2 gap-16">
@@ -46,14 +46,14 @@ export function LocationSection() {
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6 }}
             >
-              <span className="inline-block font-body text-gold text-sm uppercase tracking-[0.2em] mb-4">
+              <span className="inline-block font-body text-secondary text-sm uppercase tracking-[0.2em] mb-4">
                 Visit Us
               </span>
-              <h2 className="font-display text-4xl md:text-5xl font-bold text-cream mb-6">
+              <h2 className="font-display text-4xl md:text-5xl font-bold text-primary-foreground mb-6">
                 Find Your Way to{" "}
-                <span className="text-primary">The Thai Way</span>
+                <span className="text-secondary">The Thai Way</span>
               </h2>
-              <p className="font-body text-cream/70 text-lg mb-10 max-w-md">
+              <p className="font-body text-primary-foreground/70 text-lg mb-10 max-w-md">
                 Located in the heart of Banani, we're easily accessible and ready 
                 to welcome you with authentic Thai hospitality.
               </p>
@@ -68,15 +68,15 @@ export function LocationSection() {
                   transition={{ duration: 0.5, delay: 0.2 + index * 0.1 }}
                   className="flex gap-4"
                 >
-                  <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center shrink-0">
-                    <info.icon className="w-5 h-5 text-primary" />
+                  <div className="w-12 h-12 rounded-full bg-secondary/30 flex items-center justify-center shrink-0">
+                    <info.icon className="w-5 h-5 text-secondary" />
                   </div>
                   <div>
-                    <h3 className="font-display text-lg font-semibold text-cream mb-1">
+                    <h3 className="font-display text-lg font-semibold text-primary-foreground mb-1">
                       {info.title}
                     </h3>
                     {info.details.map((detail) => (
-                      <p key={detail} className="font-body text-cream/70 text-sm">
+                      <p key={detail} className="font-body text-primary-foreground/70 text-sm">
                         {detail}
                       </p>
                     ))}
@@ -104,13 +104,13 @@ export function LocationSection() {
             transition={{ duration: 0.8, delay: 0.3 }}
             className="relative"
           >
-            <div className="bg-navy-light rounded-2xl overflow-hidden shadow-elevated h-[450px] flex items-center justify-center">
+            <div className="bg-primary-foreground/10 rounded-2xl overflow-hidden shadow-elevated h-[450px] flex items-center justify-center">
               <div className="text-center p-8">
-                <MapPin className="w-16 h-16 text-primary mx-auto mb-4" />
-                <h3 className="font-display text-2xl font-semibold text-cream mb-2">
+                <MapPin className="w-16 h-16 text-secondary mx-auto mb-4" />
+                <h3 className="font-display text-2xl font-semibold text-primary-foreground mb-2">
                   Banani, Dhaka
                 </h3>
-                <p className="font-body text-cream/60 mb-6">
+                <p className="font-body text-primary-foreground/60 mb-6">
                   Road 11, House 42, Block E
                 </p>
                 <iframe

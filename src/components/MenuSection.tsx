@@ -49,7 +49,7 @@ export function MenuSection() {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <span className="inline-block font-body text-primary text-sm uppercase tracking-[0.2em] mb-4">
+          <span className="inline-block font-body text-secondary text-sm uppercase tracking-[0.2em] mb-4">
             Our Specialties
           </span>
           <h2 className="font-display text-4xl md:text-5xl font-bold text-foreground mb-4">
@@ -80,7 +80,7 @@ export function MenuSection() {
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                   />
                   <div className="absolute top-4 left-4">
-                    <span className="bg-primary text-primary-foreground px-3 py-1 rounded-full text-xs font-semibold font-body">
+                    <span className="bg-secondary text-secondary-foreground px-3 py-1 rounded-full text-xs font-semibold font-body">
                       {dish.tag}
                     </span>
                   </div>
@@ -92,7 +92,7 @@ export function MenuSection() {
                     <h3 className="font-display text-xl font-semibold text-foreground">
                       {dish.name}
                     </h3>
-                    <span className="font-display text-xl font-bold text-primary">
+                    <span className="font-display text-xl font-bold text-secondary">
                       {dish.price}
                     </span>
                   </div>
