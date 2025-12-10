@@ -1,79 +1,34 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Phone } from "lucide-react";
-import { Link, useLocation } from "react-router-dom";
-import { Button } from "@/components/ui/button";
-
-const navLinks = [
-  { name: "Home", href: "/" },
-  { name: "About", href: "/#about" },
-  { name: "Menu", href: "/menu" },
-  { name: "Location", href: "/#location" },
-];
+import { Menu, X } from "lucide-react";
+import { Link } from "react-router-dom";
 
 export function Navbar() {
-  const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   return (
     <motion.header
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        isScrolled
-          ? "bg-background/95 backdrop-blur-md shadow-soft py-3"
-          : "bg-transparent py-5"
-      }`}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.6 }}
+      className="fixed top-0 left-0 right-0 z-50 bg-background py-6"
     >
-      <div className="container mx-auto px-4 flex items-center justify-between">
-        {/* Logo */}
-        <Link to="/" className="flex items-center gap-2">
-          <span className="font-display text-2xl md:text-3xl font-bold text-primary">
-            The Thai Way
-          </span>
-        </Link>
-
-        {/* Desktop Navigation */}
+      <div className="container mx-auto px-6 md:px-12 flex items-center justify-between">
+        {/* Left Navigation */}
         <nav className="hidden md:flex items-center gap-8">
-          {navLinks.map((link) => (
-            link.href.startsWith("/#") ? (
-              <a
-                key={link.name}
-                href={link.href}
-                className="font-body text-foreground/80 hover:text-primary transition-colors duration-300 text-sm uppercase tracking-wider"
-              >
-                {link.name}
-              </a>
-            ) : (
-              <Link
-                key={link.name}
-                to={link.href}
-                className="font-body text-foreground/80 hover:text-primary transition-colors duration-300 text-sm uppercase tracking-wider"
-              >
-                {link.name}
-              </Link>
-            )
-          ))}
+          <Link
+            to="/menu"
+            className="font-body text-foreground hover:text-muted-foreground transition-colors text-sm uppercase tracking-wider"
+          >
+            Menu
+          </Link>
+          <Link
+            to="/#location"
+            className="font-body text-foreground hover:text-muted-foreground transition-colors text-sm uppercase tracking-wider"
+          >
+            Visit
+          </Link>
         </nav>
-
-        {/* CTA Button */}
-        <div className="hidden md:flex items-center gap-4">
-          <a href="tel:+8801234567890" className="flex items-center gap-2 text-foreground/70 hover:text-primary transition-colors">
-            <Phone className="w-4 h-4" />
-            <span className="font-body text-sm">+880 1234 567 890</span>
-          </a>
-          <Button variant="gold" size="sm">
-            Reserve Table
-          </Button>
-        </div>
 
         {/* Mobile Menu Button */}
         <button
@@ -83,6 +38,22 @@ export function Navbar() {
         >
           {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>
+
+        {/* Right Navigation */}
+        <nav className="hidden md:flex items-center gap-8">
+          <a
+            href="/#about"
+            className="font-body text-foreground hover:text-muted-foreground transition-colors text-sm uppercase tracking-wider"
+          >
+            About
+          </a>
+          <a
+            href="tel:+8801234567890"
+            className="font-body text-foreground hover:text-muted-foreground transition-colors text-sm uppercase tracking-wider"
+          >
+            Contact
+          </a>
+        </nav>
       </div>
 
       {/* Mobile Menu */}
@@ -92,33 +63,37 @@ export function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-background/98 backdrop-blur-md border-t border-border"
+            className="md:hidden bg-background border-t border-border"
           >
-            <nav className="container mx-auto px-4 py-6 flex flex-col gap-4">
-              {navLinks.map((link) => (
-                link.href.startsWith("/#") ? (
-                  <a
-                    key={link.name}
-                    href={link.href}
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className="font-body text-foreground/80 hover:text-primary transition-colors py-2 text-lg"
-                  >
-                    {link.name}
-                  </a>
-                ) : (
-                  <Link
-                    key={link.name}
-                    to={link.href}
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className="font-body text-foreground/80 hover:text-primary transition-colors py-2 text-lg"
-                  >
-                    {link.name}
-                  </Link>
-                )
-              ))}
-              <Button variant="gold" className="mt-4">
-                Reserve Table
-              </Button>
+            <nav className="container mx-auto px-6 py-6 flex flex-col gap-4">
+              <Link
+                to="/menu"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="font-body text-foreground hover:text-muted-foreground transition-colors py-2 text-lg uppercase tracking-wider"
+              >
+                Menu
+              </Link>
+              <Link
+                to="/#location"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="font-body text-foreground hover:text-muted-foreground transition-colors py-2 text-lg uppercase tracking-wider"
+              >
+                Visit
+              </Link>
+              <a
+                href="/#about"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="font-body text-foreground hover:text-muted-foreground transition-colors py-2 text-lg uppercase tracking-wider"
+              >
+                About
+              </a>
+              <a
+                href="tel:+8801234567890"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="font-body text-foreground hover:text-muted-foreground transition-colors py-2 text-lg uppercase tracking-wider"
+              >
+                Contact
+              </a>
             </nav>
           </motion.div>
         )}
