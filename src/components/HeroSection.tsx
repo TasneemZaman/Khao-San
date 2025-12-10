@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import heroImage from "@/assets/hero-thai-food.jpg";
 
@@ -59,8 +60,8 @@ export function HeroSection() {
           transition={{ duration: 0.8, delay: 0.8 }}
           className="flex flex-col sm:flex-row gap-4 justify-center"
         >
-          <Button variant="hero" size="xl">
-            View Our Menu
+          <Button variant="hero" size="xl" asChild>
+            <Link to="/menu">View Our Menu</Link>
           </Button>
           <Button variant="hero-outline" size="xl" className="text-cream border-cream/50 hover:bg-cream hover:text-secondary">
             Reserve a Table

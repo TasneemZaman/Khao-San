@@ -1,13 +1,14 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Phone } from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 
 const navLinks = [
-  { name: "Home", href: "#home" },
-  { name: "About", href: "#about" },
-  { name: "Menu", href: "#menu" },
-  { name: "Location", href: "#location" },
+  { name: "Home", href: "/" },
+  { name: "About", href: "/#about" },
+  { name: "Menu", href: "/menu" },
+  { name: "Location", href: "/#location" },
 ];
 
 export function Navbar() {
@@ -34,22 +35,32 @@ export function Navbar() {
     >
       <div className="container mx-auto px-4 flex items-center justify-between">
         {/* Logo */}
-        <a href="#home" className="flex items-center gap-2">
+        <Link to="/" className="flex items-center gap-2">
           <span className="font-display text-2xl md:text-3xl font-bold text-primary">
             The Thai Way
           </span>
-        </a>
+        </Link>
 
         {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              className="font-body text-foreground/80 hover:text-primary transition-colors duration-300 text-sm uppercase tracking-wider"
-            >
-              {link.name}
-            </a>
+            link.href.startsWith("/#") ? (
+              <a
+                key={link.name}
+                href={link.href}
+                className="font-body text-foreground/80 hover:text-primary transition-colors duration-300 text-sm uppercase tracking-wider"
+              >
+                {link.name}
+              </a>
+            ) : (
+              <Link
+                key={link.name}
+                to={link.href}
+                className="font-body text-foreground/80 hover:text-primary transition-colors duration-300 text-sm uppercase tracking-wider"
+              >
+                {link.name}
+              </Link>
+            )
           ))}
         </nav>
 
@@ -85,14 +96,25 @@ export function Navbar() {
           >
             <nav className="container mx-auto px-4 py-6 flex flex-col gap-4">
               {navLinks.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="font-body text-foreground/80 hover:text-primary transition-colors py-2 text-lg"
-                >
-                  {link.name}
-                </a>
+                link.href.startsWith("/#") ? (
+                  <a
+                    key={link.name}
+                    href={link.href}
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="font-body text-foreground/80 hover:text-primary transition-colors py-2 text-lg"
+                  >
+                    {link.name}
+                  </a>
+                ) : (
+                  <Link
+                    key={link.name}
+                    to={link.href}
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="font-body text-foreground/80 hover:text-primary transition-colors py-2 text-lg"
+                  >
+                    {link.name}
+                  </Link>
+                )
               ))}
               <Button variant="gold" className="mt-4">
                 Reserve Table
