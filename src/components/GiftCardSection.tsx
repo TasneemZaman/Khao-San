@@ -2,7 +2,6 @@ import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { Gift, Mail, Calendar, Heart, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import restaurantInterior from "@/assets/restaurant-interior.jpg";
 import giftCard1 from "@/assets/gift-card-1.png";
 import giftCard2 from "@/assets/gift-card-2.png";
 
@@ -11,6 +10,32 @@ const features = [
   { icon: Mail, text: "Instant email delivery" },
   { icon: Calendar, text: "Never expires" },
   { icon: Heart, text: "Personalized message option" },
+];
+
+// Particle configurations for festive effect
+const particles = [
+  { x: -180, y: -120, size: 8, delay: 0, duration: 3, color: "bg-secondary" },
+  { x: 200, y: -80, size: 6, delay: 0.5, duration: 4, color: "bg-secondary/80" },
+  { x: -220, y: 60, size: 10, delay: 1, duration: 3.5, color: "bg-secondary/60" },
+  { x: 180, y: 100, size: 5, delay: 0.3, duration: 4.5, color: "bg-primary-foreground/40" },
+  { x: -140, y: -180, size: 7, delay: 0.8, duration: 3, color: "bg-secondary/70" },
+  { x: 250, y: -150, size: 9, delay: 0.2, duration: 4, color: "bg-secondary" },
+  { x: -280, y: 20, size: 6, delay: 1.2, duration: 3.5, color: "bg-primary-foreground/30" },
+  { x: 160, y: 180, size: 8, delay: 0.6, duration: 4, color: "bg-secondary/50" },
+  { x: -100, y: 140, size: 5, delay: 0.9, duration: 3, color: "bg-secondary/80" },
+  { x: 280, y: 40, size: 7, delay: 0.4, duration: 4.5, color: "bg-secondary/60" },
+  { x: -60, y: -200, size: 4, delay: 1.1, duration: 3.5, color: "bg-primary-foreground/50" },
+  { x: 100, y: -180, size: 6, delay: 0.7, duration: 4, color: "bg-secondary/70" },
+];
+
+// Sparkle/star configurations
+const sparkles = [
+  { x: -160, y: -100, delay: 0, duration: 2 },
+  { x: 220, y: -60, delay: 0.5, duration: 2.5 },
+  { x: -200, y: 80, delay: 1, duration: 2 },
+  { x: 170, y: 120, delay: 0.3, duration: 2.5 },
+  { x: -120, y: 160, delay: 0.8, duration: 2 },
+  { x: 260, y: -120, delay: 0.6, duration: 2.5 },
 ];
 
 export const GiftCardSection = () => {
@@ -65,6 +90,110 @@ export const GiftCardSection = () => {
 
           {/* Innovative Card Display - Stacked/Fanned Layout */}
           <div className="relative flex items-center justify-center mb-16 min-h-[400px]">
+            
+            {/* Floating Particles */}
+            {isInView && particles.map((particle, index) => (
+              <motion.div
+                key={`particle-${index}`}
+                className={`absolute ${particle.color} rounded-full pointer-events-none`}
+                style={{
+                  width: particle.size,
+                  height: particle.size,
+                  left: "50%",
+                  top: "50%",
+                }}
+                initial={{ 
+                  x: particle.x, 
+                  y: particle.y, 
+                  opacity: 0,
+                  scale: 0 
+                }}
+                animate={{ 
+                  x: [particle.x, particle.x + 20, particle.x - 10, particle.x],
+                  y: [particle.y, particle.y - 30, particle.y + 20, particle.y],
+                  opacity: [0, 1, 1, 0],
+                  scale: [0, 1, 1, 0]
+                }}
+                transition={{
+                  duration: particle.duration,
+                  delay: particle.delay,
+                  repeat: Infinity,
+                  ease: "easeInOut"
+                }}
+              />
+            ))}
+
+            {/* Sparkle Stars */}
+            {isInView && sparkles.map((sparkle, index) => (
+              <motion.div
+                key={`sparkle-${index}`}
+                className="absolute pointer-events-none"
+                style={{
+                  left: "50%",
+                  top: "50%",
+                }}
+                initial={{ 
+                  x: sparkle.x, 
+                  y: sparkle.y, 
+                  opacity: 0,
+                  scale: 0,
+                  rotate: 0
+                }}
+                animate={{ 
+                  opacity: [0, 1, 0],
+                  scale: [0, 1, 0],
+                  rotate: [0, 180, 360]
+                }}
+                transition={{
+                  duration: sparkle.duration,
+                  delay: sparkle.delay,
+                  repeat: Infinity,
+                  ease: "easeInOut"
+                }}
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" className="text-secondary">
+                  <path 
+                    d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z" 
+                    fill="currentColor"
+                  />
+                </svg>
+              </motion.div>
+            ))}
+
+            {/* Confetti pieces */}
+            {isInView && [...Array(8)].map((_, index) => (
+              <motion.div
+                key={`confetti-${index}`}
+                className="absolute pointer-events-none"
+                style={{
+                  left: "50%",
+                  top: "50%",
+                  width: 6,
+                  height: 12,
+                  background: index % 2 === 0 ? "hsl(25 95% 55%)" : "hsl(35 100% 97%)",
+                  borderRadius: 2,
+                }}
+                initial={{ 
+                  x: (index - 4) * 80, 
+                  y: -250, 
+                  opacity: 0,
+                  rotate: 0
+                }}
+                animate={{ 
+                  y: [-250, 250],
+                  x: [(index - 4) * 80, (index - 4) * 80 + (index % 2 === 0 ? 30 : -30)],
+                  opacity: [0, 1, 1, 0],
+                  rotate: [0, 360, 720]
+                }}
+                transition={{
+                  duration: 4 + index * 0.3,
+                  delay: index * 0.2,
+                  repeat: Infinity,
+                  ease: "linear"
+                }}
+              />
+            ))}
+
             {/* Back Card - Rotated */}
             <motion.div
               initial={{ opacity: 0, x: -100, rotate: -15 }}
@@ -113,7 +242,7 @@ export const GiftCardSection = () => {
               </motion.div>
             </motion.div>
 
-            {/* Decorative elements around cards */}
+            {/* Decorative dots */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={isInView ? { opacity: 1 } : {}}
@@ -121,10 +250,11 @@ export const GiftCardSection = () => {
               className="absolute -bottom-8 left-1/2 -translate-x-1/2 flex gap-3"
             >
               {[...Array(5)].map((_, i) => (
-                <div
+                <motion.div
                   key={i}
                   className="w-2 h-2 rounded-full bg-secondary/40"
-                  style={{ animationDelay: `${i * 0.1}s` }}
+                  animate={{ scale: [1, 1.5, 1], opacity: [0.4, 1, 0.4] }}
+                  transition={{ duration: 2, delay: i * 0.2, repeat: Infinity }}
                 />
               ))}
             </motion.div>
