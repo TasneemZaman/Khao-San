@@ -52,7 +52,7 @@ export const GiftCardSection = () => {
           style={{ backgroundImage: `url(${restaurantInterior})` }}
         />
         {/* Dark Overlay */}
-        <div className="absolute inset-0 bg-secondary/70" />
+        <div className="absolute inset-0 bg-primary/80" />
         
         {/* Banner Content */}
         <div className="relative z-10 h-full flex flex-col items-center justify-center px-4">
@@ -60,7 +60,7 @@ export const GiftCardSection = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.5 }}
-            className="text-primary font-medium tracking-widest uppercase text-sm mb-4"
+            className="text-secondary font-medium tracking-widest uppercase text-sm mb-4"
           >
             Share the Flavors
           </motion.span>
@@ -68,7 +68,7 @@ export const GiftCardSection = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="font-display text-5xl md:text-6xl lg:text-7xl text-cream text-center leading-tight"
+            className="font-display text-5xl md:text-6xl lg:text-7xl text-primary-foreground text-center leading-tight"
           >
             GIFT THE
           </motion.h2>
@@ -76,7 +76,7 @@ export const GiftCardSection = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="font-display text-5xl md:text-6xl lg:text-7xl text-primary text-center leading-tight"
+            className="font-display text-5xl md:text-6xl lg:text-7xl text-secondary text-center leading-tight"
           >
             THAI EXPERIENCE
           </motion.h2>
@@ -103,12 +103,12 @@ export const GiftCardSection = () => {
       <div className="bg-background relative z-10 pb-20 md:pb-28">
         {/* Decorative elements on sides */}
         <div className="absolute top-0 left-8 md:left-16 opacity-30">
-          <svg width="60" height="100" viewBox="0 0 60 100" className="text-primary">
+          <svg width="60" height="100" viewBox="0 0 60 100" className="text-secondary">
             <path d="M30 0 C30 30, 10 50, 30 100 M30 0 C30 30, 50 50, 30 100" stroke="currentColor" fill="none" strokeWidth="1"/>
           </svg>
         </div>
         <div className="absolute top-0 right-8 md:right-16 opacity-30">
-          <svg width="60" height="100" viewBox="0 0 60 100" className="text-primary">
+          <svg width="60" height="100" viewBox="0 0 60 100" className="text-secondary">
             <path d="M30 0 C30 30, 10 50, 30 100 M30 0 C30 30, 50 50, 30 100" stroke="currentColor" fill="none" strokeWidth="1"/>
           </svg>
         </div>
@@ -137,8 +137,8 @@ export const GiftCardSection = () => {
                 <div
                   className={`relative h-56 rounded-2xl overflow-hidden cursor-pointer transition-all duration-500 
                     ${card.popular 
-                      ? "bg-gradient-to-br from-primary via-gold to-gold-dark shadow-gold" 
-                      : "bg-gradient-to-br from-secondary via-navy to-navy-dark shadow-soft"
+                      ? "bg-gradient-to-br from-secondary via-accent to-gold-dark shadow-orange" 
+                      : "bg-gradient-to-br from-primary via-navy to-primary shadow-soft"
                     }
                     hover:shadow-elevated hover:-translate-y-2`}
                 >
@@ -184,7 +184,7 @@ export const GiftCardSection = () => {
           >
             {features.map((feature, index) => (
               <div key={index} className="flex items-center gap-2 text-muted-foreground">
-                <feature.icon className="w-5 h-5 text-primary" />
+                <feature.icon className="w-5 h-5 text-secondary" />
                 <span className="text-sm md:text-base">{feature.text}</span>
               </div>
             ))}

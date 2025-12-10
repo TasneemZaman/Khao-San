@@ -15,11 +15,11 @@ const buttonVariants = cva(
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
-        // Thai restaurant specific variants
-        hero: "bg-primary text-primary-foreground hover:bg-gold-dark shadow-gold hover:shadow-elevated text-base px-8 py-6 rounded-full font-semibold tracking-wide",
-        "hero-outline": "border-2 border-primary/80 bg-transparent text-primary hover:bg-primary hover:text-primary-foreground px-8 py-6 rounded-full font-semibold tracking-wide",
-        gold: "bg-gradient-to-r from-gold to-gold-dark text-primary-foreground hover:from-gold-dark hover:to-gold shadow-gold",
-        navy: "bg-secondary text-secondary-foreground hover:bg-navy-light shadow-soft",
+        // Blue-Orange themed variants
+        hero: "bg-secondary text-secondary-foreground hover:bg-accent shadow-orange hover:shadow-elevated text-base px-8 py-6 rounded-full font-semibold tracking-wide",
+        "hero-outline": "border-2 border-secondary/80 bg-transparent text-secondary hover:bg-secondary hover:text-secondary-foreground px-8 py-6 rounded-full font-semibold tracking-wide",
+        gold: "bg-gradient-to-r from-secondary to-accent text-secondary-foreground hover:from-accent hover:to-secondary shadow-orange",
+        navy: "bg-primary text-primary-foreground hover:bg-navy-light shadow-soft",
       },
       size: {
         default: "h-10 px-4 py-2",
