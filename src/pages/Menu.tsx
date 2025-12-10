@@ -254,14 +254,14 @@ export default function Menu() {
       {/* Category Navigation */}
       <nav className="sticky top-0 bg-background/95 backdrop-blur-md border-b border-border z-40 py-4">
         <div className="container mx-auto px-4">
-          <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
+          <div className="flex justify-center gap-2 overflow-x-auto pb-2 scrollbar-hide">
             {categories.map((category) => (
               <button
                 key={category.id}
                 onClick={() => setActiveCategory(category.id)}
                 className={`px-6 py-3 rounded-full font-body text-sm font-medium whitespace-nowrap transition-all duration-300 ${
                   activeCategory === category.id
-                    ? "bg-primary text-primary-foreground shadow-gold"
+                    ? "bg-secondary text-secondary-foreground shadow-orange"
                     : "bg-muted text-muted-foreground hover:bg-muted/80"
                 }`}
               >
