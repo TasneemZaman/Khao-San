@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import greenCurry from "@/assets/green-curry.jpg";
 import tomYum from "@/assets/tom-yum.jpg";
@@ -111,8 +112,10 @@ export function MenuSection() {
           transition={{ duration: 0.6, delay: 0.6 }}
           className="text-center"
         >
-          <Button variant="gold" size="lg">
-            View Full Menu
+          <Button variant="gold" size="lg" asChild>
+            <Link to="/menu">
+              View Full Menu
+            </Link>
           </Button>
         </motion.div>
       </div>
