@@ -3,33 +3,8 @@ import { motion, useInView } from "framer-motion";
 import { Gift, Mail, Calendar, Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import restaurantInterior from "@/assets/restaurant-interior.jpg";
-
-const giftCards = [
-  {
-    value: "৳1,000",
-    label: "Starter",
-    description: "Perfect for a quick bite",
-    popular: false,
-  },
-  {
-    value: "৳2,500",
-    label: "Classic",
-    description: "Ideal for two",
-    popular: true,
-  },
-  {
-    value: "৳5,000",
-    label: "Premium",
-    description: "A full Thai feast",
-    popular: false,
-  },
-  {
-    value: "Custom",
-    label: "Your Choice",
-    description: "Any amount you prefer",
-    popular: false,
-  },
-];
+import giftCard1 from "@/assets/gift-card-1.png";
+import giftCard2 from "@/assets/gift-card-2.png";
 
 const features = [
   { icon: Gift, text: "Perfect for any occasion" },
@@ -124,55 +99,37 @@ export const GiftCardSection = () => {
             for food lovers and special occasions.
           </motion.p>
 
-          {/* Gift Cards Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-            {giftCards.map((card, index) => (
-              <motion.div
-                key={card.value}
-                initial={{ opacity: 0, y: 40 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.5, delay: 0.4 + index * 0.1 }}
-                className="group relative"
-              >
-                <div
-                  className={`relative h-56 rounded-2xl overflow-hidden cursor-pointer transition-all duration-500 
-                    ${card.popular 
-                      ? "bg-gradient-to-br from-secondary via-accent to-gold-dark shadow-orange" 
-                      : "bg-gradient-to-br from-primary via-navy to-primary shadow-soft"
-                    }
-                    hover:shadow-elevated hover:-translate-y-2`}
-                >
-                  {/* Thai pattern overlay */}
-                  <div className="absolute inset-0 thai-pattern opacity-20" />
-                  
-                  {/* Popular badge */}
-                  {card.popular && (
-                    <div className="absolute top-3 right-3 bg-background/90 text-foreground text-xs font-semibold px-3 py-1 rounded-full">
-                      Most Popular
-                    </div>
-                  )}
+          {/* Gift Cards Display */}
+          <div className="flex flex-col md:flex-row items-center justify-center gap-8 mb-12">
+            <motion.div
+              initial={{ opacity: 0, x: -40 }}
+              animate={isInView ? { opacity: 1, x: 0 } : {}}
+              transition={{ duration: 0.6, delay: 0.4 }}
+              className="group cursor-pointer"
+            >
+              <div className="relative rounded-2xl overflow-hidden shadow-elevated hover:shadow-orange transition-all duration-500 hover:-translate-y-2">
+                <img
+                  src={giftCard1}
+                  alt="The Thai Way Gift Card"
+                  className="w-64 md:w-72 h-auto object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+            </motion.div>
 
-                  {/* Card content */}
-                  <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
-                    <span className={`text-sm font-medium tracking-wider uppercase mb-2 
-                      ${card.popular ? "text-primary-foreground/80" : "text-secondary-foreground/80"}`}>
-                      {card.label}
-                    </span>
-                    <span className={`font-display text-4xl md:text-5xl font-bold mb-2
-                      ${card.popular ? "text-primary-foreground" : "text-secondary-foreground"}`}>
-                      {card.value}
-                    </span>
-                    <span className={`text-sm 
-                      ${card.popular ? "text-primary-foreground/70" : "text-secondary-foreground/70"}`}>
-                      {card.description}
-                    </span>
-                  </div>
-
-                  {/* Decorative border */}
-                  <div className="absolute inset-2 border border-current/20 rounded-xl pointer-events-none" />
-                </div>
-              </motion.div>
-            ))}
+            <motion.div
+              initial={{ opacity: 0, x: 40 }}
+              animate={isInView ? { opacity: 1, x: 0 } : {}}
+              transition={{ duration: 0.6, delay: 0.5 }}
+              className="group cursor-pointer"
+            >
+              <div className="relative rounded-2xl overflow-hidden shadow-elevated hover:shadow-orange transition-all duration-500 hover:-translate-y-2">
+                <img
+                  src={giftCard2}
+                  alt="The Thai Way Gift Card - BDT 3,000"
+                  className="w-64 md:w-72 h-auto object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+            </motion.div>
           </div>
 
           {/* Features */}
