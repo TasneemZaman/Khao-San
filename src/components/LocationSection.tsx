@@ -51,7 +51,7 @@ export function LocationSection() {
               </span>
               <h2 className="font-display text-4xl md:text-5xl font-bold text-primary-foreground mb-6">
                 Find Your Way to{" "}
-                <span className="text-secondary">The Thai Way</span>
+                <span className="text-secondary">Khao San</span>
               </h2>
               <p className="font-body text-primary-foreground/70 text-lg mb-10 max-w-md">
                 Located in the heart of Banani, we're easily accessible and ready 
@@ -121,7 +121,7 @@ export function LocationSection() {
                   allowFullScreen
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
-                  title="The Thai Way Location"
+                  title="Khao San Location"
                   className="opacity-80"
                 />
               </div>

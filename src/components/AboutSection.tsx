@@ -40,7 +40,7 @@ export function AboutSection() {
             transition={{ duration: 0.6, delay: 0.2 }}
           >
             <p className="font-body text-base md:text-lg leading-relaxed text-muted-foreground">
-              Nestled in the heart of Dhaka, The Thai Way brings authentic Thai 
+              Nestled in the heart of Dhaka, Khao San brings authentic Thai 
               cuisine to Bangladesh. Our chefs, trained in Bangkok, craft each dish 
               with traditional techniques and the freshest ingredients.
             </p>

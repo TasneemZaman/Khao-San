@@ -17,9 +17,9 @@ export function HeroSection() {
           className="relative"
         >
           <h1 className="font-display text-[12vw] md:text-[10vw] lg:text-[9vw] font-bold text-foreground leading-[0.85] tracking-tight uppercase">
-            THE THAI
+            KHAO
             <br />
-            <span className="text-secondary">WAY</span>
+            <span className="text-secondary">SAN</span>
           </h1>
           
           {/* Thai Script Accent */}
@@ -29,7 +29,7 @@ export function HeroSection() {
             transition={{ duration: 0.6, delay: 0.6 }}
             className="absolute right-0 top-1/4 md:top-1/3 font-body text-secondary text-lg md:text-xl tracking-widest"
           >
-            เดอะไทยเวย์
+            ข้าวสาร
           </motion.span>
         </motion.div>
 
@@ -53,7 +53,7 @@ export function HeroSection() {
           <div className="absolute -inset-1 bg-gradient-to-r from-secondary via-primary to-secondary opacity-20 blur-sm" />
           <img
             src={restaurantInterior}
-            alt="The Thai Way restaurant interior"
+            alt="Khao San restaurant interior"
             className="relative w-full h-[50vh] md:h-[60vh] object-cover"
           />
         </motion.div>

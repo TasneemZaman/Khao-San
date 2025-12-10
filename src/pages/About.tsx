@@ -64,7 +64,7 @@ export default function About() {
           >
             <img
               src={restaurantInterior}
-              alt="The Thai Way restaurant interior"
+              alt="Khao San restaurant interior"
               className="w-full h-[50vh] object-cover"
             />
             {/* Overlay */}
@@ -98,7 +98,7 @@ export default function About() {
               Our Journey
             </span>
             <h2 className="font-display text-2xl md:text-3xl font-semibold text-foreground max-w-2xl mx-auto">
-              The Thai Way is more than a restaurant. It is a gathering place for friends
+              Khao San is more than a restaurant. It is a gathering place for friends
             </h2>
           </motion.div>
 
