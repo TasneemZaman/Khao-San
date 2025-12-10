@@ -25,7 +25,7 @@ export function Footer() {
           {/* Brand */}
           <div className="md:col-span-2">
             <h3 className="font-display text-3xl font-bold text-secondary mb-4">
-              The Thai Way
+              Khao San
             </h3>
             <p className="font-body text-primary-foreground/70 mb-6 max-w-md">
               Bringing the authentic flavors of Thailand to the heart of Dhaka. 
@@ -71,7 +71,7 @@ export function Footer() {
         {/* Bottom Bar */}
         <div className="border-t border-primary-foreground/10 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="font-body text-primary-foreground/50 text-sm">
-            © 2024 The Thai Way. All rights reserved.
+            © 2024 Khao San. All rights reserved.
           </p>
           <p className="font-body text-primary-foreground/50 text-sm">
             Authentic Thai Cuisine in Dhaka, Bangladesh

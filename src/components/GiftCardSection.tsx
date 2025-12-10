@@ -205,7 +205,7 @@ export const GiftCardSection = () => {
               <div className="relative rounded-2xl overflow-hidden shadow-2xl transition-all duration-500 group-hover:rotate-0 group-hover:scale-105 group-hover:z-30">
                 <img
                   src={giftCard1}
-                  alt="The Thai Way Gift Card"
+                  alt="Khao San Gift Card"
                   className="w-[280px] md:w-[380px] h-auto object-cover rotate-90"
                 />
                 {/* Shine effect */}
@@ -224,7 +224,7 @@ export const GiftCardSection = () => {
               <div className="relative rounded-2xl overflow-hidden shadow-2xl transition-all duration-500 group-hover:rotate-0 group-hover:scale-105 group-hover:z-30">
                 <img
                   src={giftCard2}
-                  alt="The Thai Way Gift Card - BDT 3,000"
+                  alt="Khao San Gift Card - BDT 3,000"
                   className="w-[280px] md:w-[380px] h-auto object-cover rotate-90"
                 />
                 {/* Shine effect */}

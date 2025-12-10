@@ -166,7 +166,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.5 }}
           >
-            THE THAI WAY
+            KHAO SAN
           </motion.h1>
 
           {/* Tagline */}

@@ -386,7 +386,7 @@ export default function Menu() {
             to="/"
             className="inline-block mt-4 font-display text-xl font-bold text-primary hover:text-gold-light transition-colors"
           >
-            The Thai Way
+            Khao San
           </Link>
         </div>
       </footer>
