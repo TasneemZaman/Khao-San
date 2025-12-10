@@ -19,7 +19,7 @@ const App = () => {
     // Minimum display time for preloader
     const timer = setTimeout(() => {
       setIsLoading(false);
-    }, 2500);
+    }, 4000);
 
     return () => clearTimeout(timer);
   }, []);
