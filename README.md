@@ -1,73 +1,91 @@
-# Welcome to your Lovable project
+# Khao San Restaurant - Next.js with GSAP
 
-## Project info
+This is a modern restaurant website built with Next.js 14, React, TypeScript, Tailwind CSS, and GSAP animations.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+## Tech Stack
 
-## How can I edit this code?
+- **Next.js 14** - React framework with App Router
+- **TypeScript** - Type-safe development
+- **Tailwind CSS** - Utility-first CSS framework
+- **GSAP** - Professional-grade animation library
+- **Framer Motion** - React animation library
+- **Shadcn/ui** - Beautiful, accessible UI components
+- **React Query** - Data fetching and caching
 
-There are several ways of editing your application.
+## Getting Started
 
-**Use Lovable**
+### Installation
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+1. Install dependencies:
 
-Changes made via Lovable will be committed automatically to this repo.
+```bash
+npm install
+# or
+yarn install
+# or
+bun install
+```
 
-**Use your preferred IDE**
+### Development
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+Run the development server:
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+```bash
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+### Build
 
-**Use GitHub Codespaces**
+Build the application for production:
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+```bash
+npm run build
+```
 
-## What technologies are used for this project?
+### Production
 
-This project is built with:
+Start the production server:
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+```bash
+npm start
+```
 
-## How can I deploy this project?
+## Project Structure
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+- `app/` - Next.js App Router pages and layouts
+- `components/` - Reusable React components
+- `lib/` - Utility functions and GSAP helpers
+- `src/` - Source files including assets
+- `public/` - Static files
 
-## Can I connect a custom domain to my Lovable project?
+## Using GSAP
 
-Yes, you can!
+Import GSAP hooks from `lib/gsap.ts`:
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+```tsx
+"use client";
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+import { useFadeIn, useScrollAnimation } from "@/lib/gsap";
+
+export function MyComponent() {
+  const fadeRef = useFadeIn<HTMLDivElement>(1, 0.2);
+  
+  return <div ref={fadeRef}>Animates on mount</div>;
+}
+```
+
+## Migration Notes
+
+This project was migrated from Vite to Next.js. Key changes:
+
+1. React Router → Next.js App Router
+2. `<Link to="">` → `<Link href="">`
+3. `<img>` → `<Image>` for optimization
+4. Client components need `"use client"` directive
+
+## Learn More
+
+- [Next.js Documentation](https://nextjs.org/docs)
+- [GSAP Documentation](https://greensock.com/docs/)

@@ -14,8 +14,10 @@ export default {
     },
     extend: {
       fontFamily: {
-        display: ['Playfair Display', 'serif'],
-        body: ['Lato', 'sans-serif'],
+        headline: ['Good Brush', 'cursive'],
+        'alt-headline': ['Camera Obscura', 'serif'],
+        cursive: ['Bellavoir Delight', 'cursive'],
+        body: ['Aeroport', 'sans-serif'],
       },
       colors: {
         border: "hsl(var(--border))",

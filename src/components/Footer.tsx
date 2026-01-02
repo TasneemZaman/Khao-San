@@ -1,4 +1,7 @@
+"use client";
+
 import { Facebook, Instagram, Twitter } from "lucide-react";
+import Image from "next/image";
 
 const socialLinks = [
   { icon: Facebook, href: "#", label: "Facebook" },
@@ -19,15 +22,27 @@ const footerLinks = [
 
 export function Footer() {
   return (
-    <footer className="bg-primary text-primary-foreground py-16">
-      <div className="container mx-auto px-4">
+    <footer 
+      className="relative text-foreground py-16 overflow-hidden"
+      style={{
+        backgroundImage: "url('/paper-texture.png')",
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat"
+      }}
+    >
+      <div className="container mx-auto px-4 relative z-10">
         <div className="grid md:grid-cols-4 gap-10">
           {/* Brand */}
           <div className="md:col-span-2">
-            <h3 className="font-display text-3xl font-bold text-secondary mb-4">
-              Khao San
-            </h3>
-            <p className="font-body text-primary-foreground/70 mb-6 max-w-md">
+            <Image 
+              src="/fonts/Khao San Logo.png" 
+              alt="Khao San Logo" 
+              width={150} 
+              height={75}
+              className="h-16 w-auto mb-4"
+            />
+            <p className="font-body text-foreground/80 mb-6 max-w-md">
               Bringing the authentic flavors of Thailand to the heart of Dhaka. 
               Experience traditional Thai cuisine crafted with passion and served with warmth.
             </p>
@@ -38,9 +53,9 @@ export function Footer() {
                   key={social.label}
                   href={social.href}
                   aria-label={social.label}
-                  className="w-10 h-10 rounded-full bg-secondary/20 flex items-center justify-center hover:bg-secondary transition-colors group"
+                  className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center hover:bg-primary transition-colors group"
                 >
-                  <social.icon className="w-5 h-5 text-secondary group-hover:text-secondary-foreground transition-colors" />
+                  <social.icon className="w-5 h-5 text-primary group-hover:text-primary-foreground transition-colors" />
                 </a>
               ))}
             </div>
@@ -49,7 +64,7 @@ export function Footer() {
           {/* Links */}
           {footerLinks.map((section) => (
             <div key={section.title}>
-              <h4 className="font-display text-lg font-semibold text-primary-foreground mb-4">
+              <h4 className="font-alt-headline text-lg font-semibold text-foreground mb-4">
                 {section.title}
               </h4>
               <ul className="space-y-2">
@@ -57,7 +72,7 @@ export function Footer() {
                   <li key={link}>
                     <a
                       href="#"
-                      className="font-body text-primary-foreground/60 hover:text-secondary transition-colors"
+                      className="font-body text-foreground/70 hover:text-primary transition-colors"
                     >
                       {link}
                     </a>
@@ -69,11 +84,11 @@ export function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="border-t border-primary-foreground/10 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="font-body text-primary-foreground/50 text-sm">
+        <div className="border-t border-foreground/10 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+          <p className="font-body text-foreground/60 text-sm">
             © 2024 Khao San. All rights reserved.
           </p>
-          <p className="font-body text-primary-foreground/50 text-sm">
+          <p className="font-body text-foreground/60 text-sm">
             Authentic Thai Cuisine in Dhaka, Bangladesh
           </p>
         </div>
