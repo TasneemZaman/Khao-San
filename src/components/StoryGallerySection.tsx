@@ -81,7 +81,7 @@ export const StoryGallerySection = () => {
           Our Story
         </h2>
         <p className="text-xl md:text-2xl text-gray-600 max-w-3xl mx-auto">
-          From Bangkok's streets to your table, a journey of passion and authentic flavors
+          From Bangkok&apos;s streets to your table, a journey of passion and authentic flavors
         </p>
       </div>
 

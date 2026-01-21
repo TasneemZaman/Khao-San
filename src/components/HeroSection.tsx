@@ -29,14 +29,20 @@ export function HeroSection() {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [nextImageIndex, setNextImageIndex] = useState(1);
   const [isAnimating, setIsAnimating] = useState(false);
+  const [initialAnimationComplete, setInitialAnimationComplete] = useState(false);
 
   useEffect(() => {
     // Text swap animation - alternates between English and Thai
-    const swapInterval = setInterval(() => {
-      setShowThai((prev) => !prev);
-    }, 4000); // Swap every 4 seconds
+    // Wait for initial animation to complete before starting swap
+    const startDelay = setTimeout(() => {
+      const swapInterval = setInterval(() => {
+        setShowThai((prev) => !prev);
+      }, 4000); // Swap every 4 seconds
 
-    return () => clearInterval(swapInterval);
+      return () => clearInterval(swapInterval);
+    }, 2000); // Wait 2 seconds for initial animation
+
+    return () => clearTimeout(startDelay);
   }, []);
 
   useEffect(() => {
@@ -86,8 +92,8 @@ export function HeroSection() {
   };
 
   useEffect(() => {
-    // Smooth crossfade animation with blur effect
-    if (titleRef.current) {
+    // Smooth crossfade animation with blur effect - only run after initial animation
+    if (titleRef.current && initialAnimationComplete) {
       const tl = gsap.timeline();
       
       tl.to(titleRef.current, {
@@ -106,7 +112,7 @@ export function HeroSection() {
         ease: "power2.inOut",
       });
     }
-  }, [showThai]);
+  }, [showThai, initialAnimationComplete]);
 
   useEffect(() => {
     // Allow time for the component to mount
@@ -115,43 +121,71 @@ export function HeroSection() {
         // Split text animation for title - slides from left
         const titleChars = titleRef.current?.querySelectorAll(".char");
         if (titleChars) {
-          gsap.from(titleChars, {
-            opacity: 0,
-            x: -80,
-            stagger: 0.04,
-            duration: 1,
-            delay: 0.3,
-            ease: "power1.out",
-          });
+          gsap.fromTo(titleChars, 
+            {
+              opacity: 0,
+              x: -80,
+            },
+            {
+              opacity: 1,
+              x: 0,
+              stagger: 0.04,
+              duration: 1,
+              delay: 0.3,
+              ease: "power1.out",
+            }
+          );
         }
 
         // Thai text reveal - starts after title begins (0.3 + 0.4 = 0.7s)
-        gsap.from(thaiTextRef.current, {
-          opacity: 0,
-          scale: 0,
-          rotation: -180,
-          duration: 1.2,
-          delay: 0.7,
-          ease: "back.out(1.2)",
-        });
+        gsap.fromTo(thaiTextRef.current, 
+          {
+            opacity: 0,
+            scale: 0,
+            rotation: -180,
+          },
+          {
+            opacity: 1,
+            scale: 1,
+            rotation: 0,
+            duration: 1.2,
+            delay: 0.7,
+            ease: "back.out(1.2)",
+          }
+        );
 
         // Tagline - slides from left after title animation completes (0.3 + 1.0 = 1.3s)
-        gsap.from(taglineRef.current, {
-          opacity: 0,
-          x: -60,
-          duration: 1,
-          delay: 1.3,
-          ease: "power1.out",
-        });
+        gsap.fromTo(taglineRef.current, 
+          {
+            opacity: 0,
+            x: -60,
+          },
+          {
+            opacity: 1,
+            x: 0,
+            duration: 1,
+            delay: 1.3,
+            ease: "power1.out",
+          }
+        );
 
         // Image - starts last, after tagline begins (1.3 + 0.4 = 1.7s)
-        gsap.from(imageRef.current, {
-          y: 150,
-          opacity: 0,
-          duration: 1.8,
-          delay: 1.7,
-          ease: "power1.out",
-        });
+        gsap.fromTo(imageRef.current, 
+          {
+            y: 150,
+            opacity: 0,
+          },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 1.8,
+            delay: 1.7,
+            ease: "power1.out",
+            onComplete: () => {
+              setInitialAnimationComplete(true);
+            },
+          }
+        );
 
         // Refresh ScrollTrigger to ensure proper calculations
         ScrollTrigger.refresh();
@@ -271,18 +305,18 @@ export function HeroSection() {
     <section
       ref={sectionRef}
       id="home"
-      className="relative pt-24 pb-16 bg-background overflow-hidden min-h-screen flex items-center"
+      className="relative pt-20 sm:pt-24 pb-8 sm:pb-16 bg-background overflow-hidden min-h-[100dvh] flex items-center"
     >
       {/* Subtle gradient accent */}
-      <div className="gradient-accent absolute top-0 right-0 w-1/2 h-96 bg-gradient-to-bl from-secondary/10 to-transparent pointer-events-none will-change-transform" />
-      <div className="gradient-accent absolute bottom-1/4 left-0 w-64 h-64 bg-secondary/5 rounded-full blur-3xl pointer-events-none will-change-transform" />
+      <div className="gradient-accent absolute top-0 right-0 w-1/2 h-48 sm:h-96 bg-gradient-to-bl from-secondary/10 to-transparent pointer-events-none will-change-transform" />
+      <div className="gradient-accent absolute bottom-1/4 left-0 w-32 sm:w-64 h-32 sm:h-64 bg-secondary/5 rounded-full blur-3xl pointer-events-none will-change-transform" />
 
-      <div className="container mx-auto px-6 md:px-12 w-full">
+      <div className="container mx-auto px-4 sm:px-6 md:px-12 w-full">
         {/* Large Title */}
         <div className="relative">
           <h1
             ref={titleRef}
-            className="font-headline text-[10vw] md:text-[8vw] lg:text-[5vw] font-bold text-foreground leading-[0.85] tracking-tight will-change-transform transition-all duration-500"
+            className="font-headline text-[12vw] sm:text-[10vw] md:text-[8vw] lg:text-[5vw] font-bold text-foreground leading-[0.9] sm:leading-[0.85] tracking-tight will-change-transform transition-all duration-500"
           >
             {showThai ? (
               <span className="inline-block">{splitText("วิธีแบบไทยแท้")}</span>
@@ -293,10 +327,10 @@ export function HeroSection() {
             )}
           </h1>
 
-          {/* Thai Script Accent */}
+          {/* Thai Script Accent - Hidden on very small screens */}
           <span
             ref={thaiTextRef}
-            className="absolute right-0 top-1/4 md:top-1/3 font-body text-secondary text-lg md:text-xl tracking-widest will-change-transform"
+            className="absolute right-0 top-0 sm:top-1/4 md:top-1/3 font-body text-secondary text-sm sm:text-lg md:text-xl tracking-widest will-change-transform hidden sm:block"
           >
             ข้าวสาร
           </span>
@@ -305,7 +339,7 @@ export function HeroSection() {
         {/* Tagline */}
         <p
           ref={taglineRef}
-          className="font-body text-lg md:text-xl text-foreground mt-8 mb-10 max-w-md will-change-transform"
+          className="font-body text-base sm:text-lg md:text-xl text-foreground mt-4 sm:mt-8 mb-6 sm:mb-10 max-w-xs sm:max-w-md will-change-transform"
         >
           Discover an exquisite{" "}
           <em className="font-cursive not-italic text-secondary">
@@ -322,7 +356,7 @@ export function HeroSection() {
           <div className="absolute -inset-1 bg-gradient-to-r from-secondary via-primary to-secondary opacity-20 blur-sm z-10" />
           
           {/* Image container */}
-          <div className="relative w-full h-[50vh] md:h-[60vh] overflow-hidden">
+          <div className="relative w-full h-[40vh] sm:h-[50vh] md:h-[60vh] overflow-hidden">
             {/* Current Image (background layer) */}
             <div className="absolute inset-0 z-0">
               <Image

@@ -7,7 +7,8 @@ import Image from "next/image";
 import { ArrowLeft, Flame, Leaf } from "lucide-react";
 import { Button } from "@/src/components/ui/button";
 import { Navbar } from "@/src/components/Navbar";
-import ChefsPicks from "@/src/components/ChefsPicks";
+import ChefsPicks from "@/src/components/ChefsPicksPremium";
+import { ClosingTimePopup } from "@/src/components/ClosingTimePopup";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -312,17 +313,82 @@ const menuData: MenuCategory[] = [
 
 const categories = menuData.map((cat) => ({ id: cat.id, name: cat.name }));
 
-// Chef's Picks
+// Chef's Picks - Premium Selection
 const chefsPicks = [
-  { image: "/pngtree-pad-thai-thai-food-png-image_13027345.png", label: "Pad Thai" },
-  { image: "/pngtree-pad-thai-thai-food-png-image_13027345.png", label: "Pad Thai" },
-  { image: "/pngtree-pad-thai-thai-food-png-image_13027345.png", label: "Pad Thai" },
-  { image: "/pngtree-pad-thai-thai-food-png-image_13027345.png", label: "Pad Thai" },
+  { 
+    image: padThai, 
+    label: "Classic Pad Thai",
+    description: "Stir-fried rice noodles with shrimp, tofu, bean sprouts, and our signature tamarind sauce",
+    price: "৳ 650"
+  },
+  { 
+    image: greenCurry, 
+    label: "Green Curry",
+    description: "Aromatic Thai green curry with tender chicken, bamboo shoots, and Thai basil",
+    price: "৳ 580"
+  },
+  { 
+    image: tomYum, 
+    label: "Tom Yum Goong",
+    description: "Spicy and sour soup with jumbo prawns, mushrooms, and lemongrass",
+    price: "৳ 720"
+  },
+  { 
+    image: mangoRice, 
+    label: "Mango Sticky Rice",
+    description: "Sweet coconut sticky rice served with fresh ripe mango and coconut cream",
+    price: "৳ 450"
+  },
 ];
 
 export default function Menu() {
   const [activeCategory, setActiveCategory] = useState("all");
+  const [isAutoRotating, setIsAutoRotating] = useState(true);
   const navRef = useRef<HTMLElement>(null);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+
+  // All category IDs including "all"
+  const allCategoryIds = ["all", ...categories.map(cat => cat.id)];
+
+  // Scroll active button into view on mobile
+  useEffect(() => {
+    if (scrollContainerRef.current) {
+      const activeButton = scrollContainerRef.current.querySelector(`[data-category="${activeCategory}"]`) as HTMLButtonElement;
+      if (activeButton) {
+        activeButton.scrollIntoView({
+          behavior: "smooth",
+          block: "nearest",
+          inline: "center"
+        });
+      }
+    }
+  }, [activeCategory]);
+
+  // Auto-rotate categories every 4 seconds
+  useEffect(() => {
+    if (!isAutoRotating) return;
+
+    const interval = setInterval(() => {
+      setActiveCategory((prev) => {
+        const currentIndex = allCategoryIds.indexOf(prev);
+        const nextIndex = (currentIndex + 1) % allCategoryIds.length;
+        return allCategoryIds[nextIndex];
+      });
+    }, 4000);
+
+    return () => clearInterval(interval);
+  }, [isAutoRotating, allCategoryIds]);
+
+  // Stop auto-rotation when user manually selects a category
+  const handleCategoryClick = (categoryId: string) => {
+    setIsAutoRotating(false);
+    setActiveCategory(categoryId);
+    
+    // Resume auto-rotation after 10 seconds of inactivity
+    setTimeout(() => {
+      setIsAutoRotating(true);
+    }, 10000);
+  };
 
   const currentCategory = activeCategory === "all" 
     ? { 
@@ -369,6 +435,9 @@ export default function Menu() {
     <div className="min-h-screen bg-background">
       <Navbar />
       
+      {/* Closing Time Popup */}
+      <ClosingTimePopup delay={1000} />
+      
       {/* Header */}
       <header className="bg-secondary py-20 relative overflow-hidden mt-20">
         {/* Background Image */}
@@ -407,14 +476,18 @@ export default function Menu() {
       <ChefsPicks picks={chefsPicks} />
 
       {/* Category Navigation */}
-      <nav ref={navRef} className="sticky top-20 bg-background/95 backdrop-blur-md border-b border-border z-40 py-4">
-        <div className="container mx-auto px-4">
-          <div className="flex justify-center gap-2 overflow-x-auto pb-2 scrollbar-hide">
+      <nav ref={navRef} className="sticky top-20 bg-background/95 backdrop-blur-md border-b border-border z-40 py-3 md:py-4">
+        <div className="container mx-auto px-2 md:px-4">
+          <div 
+            ref={scrollContainerRef}
+            className="flex md:justify-center gap-2 overflow-x-auto pb-1 px-4 md:px-0 snap-x snap-mandatory scroll-smooth scrollbar-hide"
+          >
             <button
-              onClick={() => setActiveCategory("all")}
-              className={`px-6 py-3 rounded-full font-body text-sm font-medium whitespace-nowrap transition-all duration-300 ${
+              data-category="all"
+              onClick={() => handleCategoryClick("all")}
+              className={`flex-shrink-0 snap-start px-4 md:px-6 py-2.5 md:py-3 rounded-full font-body text-xs md:text-sm font-medium whitespace-nowrap transition-all duration-300 ${
                 activeCategory === "all"
-                  ? "bg-secondary text-secondary-foreground"
+                  ? "bg-secondary text-secondary-foreground shadow-lg shadow-secondary/25"
                   : "bg-muted text-muted-foreground hover:bg-muted/80"
               }`}
             >
@@ -423,10 +496,11 @@ export default function Menu() {
             {categories.map((category) => (
               <button
                 key={category.id}
-                onClick={() => setActiveCategory(category.id)}
-                className={`px-6 py-3 rounded-full font-body text-sm font-medium whitespace-nowrap transition-all duration-300 ${
+                data-category={category.id}
+                onClick={() => handleCategoryClick(category.id)}
+                className={`flex-shrink-0 snap-start px-4 md:px-6 py-2.5 md:py-3 rounded-full font-body text-xs md:text-sm font-medium whitespace-nowrap transition-all duration-300 ${
                   activeCategory === category.id
-                    ? "bg-secondary text-secondary-foreground"
+                    ? "bg-secondary text-secondary-foreground shadow-lg shadow-secondary/25"
                     : "bg-muted text-muted-foreground hover:bg-muted/80"
                 }`}
               >
@@ -458,45 +532,101 @@ export default function Menu() {
               </div>
 
               {/* Menu Items Grid */}
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-12">
-                {currentCategory.items.map((item, index) => (
-                  <motion.div
-                    key={item.name}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.4, delay: index * 0.1 }}
-                    className="group flex flex-col"
-                  >
-                    {/* Image */}
-                    <div className="relative w-full aspect-square overflow-hidden rounded-2xl mb-6">
-                      <Image
-                        src={item.image}
-                        alt={item.name}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                      />
-                      {item.popular && (
-                        <div className="absolute top-4 left-4 bg-primary text-primary-foreground px-3 py-1.5 rounded-full text-xs font-semibold z-20">
-                          Popular
-                        </div>
-                      )}
-                    </div>
+              <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8 lg:gap-12">
+                {currentCategory.items.map((item, index) => {
+                  // Every 3rd item (index 2, 5, 8, etc.) spans full width on mobile
+                  const isFullWidth = (index + 1) % 3 === 0;
+                  
+                  return (
+                    <motion.div
+                      key={item.name}
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.4, delay: index * 0.05 }}
+                      className={`group ${
+                        isFullWidth 
+                          ? "col-span-2 md:col-span-1" 
+                          : "col-span-1"
+                      }`}
+                    >
+                      {isFullWidth ? (
+                        // Full width layout with image on left, content on right (mobile only)
+                        <div className="md:hidden flex gap-3 h-full">
+                          {/* Image - matches width of grid column */}
+                          <div className="relative aspect-square flex-shrink-0 overflow-hidden rounded-xl" style={{ width: 'calc((100vw - 2rem - 1rem) / 2)' }}>
+                            <Image
+                              src={item.image}
+                              alt={item.name}
+                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                            />
+                            {item.popular && (
+                              <div className="absolute top-2 left-2 bg-primary text-primary-foreground px-2 py-1 rounded-full text-[10px] font-semibold z-20">
+                                Popular
+                              </div>
+                            )}
+                          </div>
 
-                    {/* Content */}
-                    <div className="text-center">
-                      <div className="flex items-center justify-between mb-3">
-                        <h3 className="font-alt-headline text-2xl font-medium text-foreground">
-                          {item.name}
-                        </h3>
-                        <p className="text-primary font-headline text-xl font-bold">
-                          {item.price}
-                        </p>
+                          {/* Content */}
+                          <div className="flex flex-col justify-center flex-1 min-w-0">
+                            <h3 className="font-headline text-sm font-semibold text-foreground mb-1 leading-tight line-clamp-2">
+                              {item.name}
+                            </h3>
+                            <p className="text-primary font-headline text-sm font-bold mb-1">
+                              {item.price}
+                            </p>
+                            <p className="font-body text-muted-foreground text-xs leading-relaxed line-clamp-2">
+                              {item.description}
+                            </p>
+                            {(item.spicy || item.vegetarian) && (
+                              <div className="flex gap-1 mt-2">
+                                {item.spicy && (
+                                  <span className="text-red-500" title="Spicy">
+                                    <Flame size={14} />
+                                  </span>
+                                )}
+                                {item.vegetarian && (
+                                  <span className="text-green-500" title="Vegetarian">
+                                    <Leaf size={14} />
+                                  </span>
+                                )}
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      ) : null}
+
+                      {/* Standard vertical layout (always shown on desktop, shown on mobile for non-full-width items) */}
+                      <div className={`${isFullWidth ? "hidden md:flex" : "flex"} flex-col h-full`}>
+                        {/* Image */}
+                        <div className="relative w-full aspect-square overflow-hidden rounded-xl md:rounded-2xl mb-3 md:mb-6">
+                          <Image
+                            src={item.image}
+                            alt={item.name}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                          />
+                          {item.popular && (
+                            <div className="absolute top-2 left-2 md:top-4 md:left-4 bg-primary text-primary-foreground px-2 py-1 md:px-3 md:py-1.5 rounded-full text-[10px] md:text-xs font-semibold z-20">
+                              Popular
+                            </div>
+                          )}
+                        </div>
+
+                        {/* Content */}
+                        <div className="text-left flex flex-col items-start">
+                          <h3 className="font-headline text-sm md:text-xl lg:text-2xl font-semibold text-foreground mb-1 md:mb-2 leading-tight line-clamp-2">
+                            {item.name}
+                          </h3>
+                          <p className="text-primary font-headline text-sm md:text-lg font-bold mb-1 md:mb-3">
+                            {item.price}
+                          </p>
+                          <p className="font-body text-muted-foreground text-xs md:text-sm leading-relaxed max-w-[280px] line-clamp-2 hidden md:block">
+                            {item.description}
+                          </p>
+                        </div>
                       </div>
-                      <p className="font-body text-muted-foreground text-sm leading-relaxed mb-3">
-                        {item.description}
-                      </p>
-                    </div>
-                  </motion.div>
-                ))}
+                    </motion.div>
+                  );
+                })}
               </div>
             </motion.div>
           )}

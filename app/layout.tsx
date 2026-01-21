@@ -1,7 +1,7 @@
 // import { Inter } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
-import "./custom-cursor.css";
+
 import { Providers } from "./providers";
 import { Navbar } from "@/src/components/Navbar";
 import { Footer } from "@/src/components/Footer";

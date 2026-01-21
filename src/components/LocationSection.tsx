@@ -90,7 +90,7 @@ export function LocationSection() {
         <span className="inline-block font-body text-secondary text-sm uppercase tracking-[0.2em] mb-4">
           Visit Us
         </span>
-        <h2 className="font-headline text-4xl md:text-5xl font-bold text-foreground mb-4">
+        <h2 className="font-headline text-4xl md:text-5xl font-bold text-foreground mb-4" style={{ color: "#263c6d" }}>
           Find Your Way to{" "}
           <span className="text-secondary">Khao San</span>
         </h2>

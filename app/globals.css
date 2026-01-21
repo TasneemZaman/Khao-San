@@ -62,25 +62,25 @@
 
 @layer base {
   :root {
-    --background: 180 26% 89%;
-    --foreground: 204 67% 30%;
-    --card: 180 26% 95%;
-    --card-foreground: 204 67% 30%;
-    --popover: 180 26% 95%;
-    --popover-foreground: 204 67% 30%;
-    --primary: 204 67% 30%;
-    --primary-foreground: 180 26% 89%;
-    --secondary: 24 89% 64%;
-    --secondary-foreground: 204 67% 30%;
-    --muted: 180 26% 92%;
-    --muted-foreground: 204 40% 45%;
-    --accent: 24 89% 64%;
-    --accent-foreground: 204 67% 30%;
+    --background: 0 0% 7%;
+    --foreground: 40 15% 90%;
+    --card: 0 0% 10%;
+    --card-foreground: 40 15% 90%;
+    --popover: 0 0% 8%;
+    --popover-foreground: 40 15% 90%;
+    --primary: 0 0% 12%;
+    --primary-foreground: 40 15% 90%;
+    --secondary: 36 75% 55%;
+    --secondary-foreground: 0 0% 10%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 40 10% 60%;
+    --accent: 36 75% 55%;
+    --accent-foreground: 0 0% 10%;
     --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 180 26% 89%;
-    --border: 180 20% 80%;
-    --input: 180 20% 80%;
-    --ring: 204 67% 30%;
+    --destructive-foreground: 40 15% 90%;
+    --border: 0 0% 20%;
+    --input: 0 0% 18%;
+    --ring: 36 75% 55%;
     --chart-1: 12 76% 61%;
     --chart-2: 173 58% 39%;
     --chart-3: 197 37% 24%;
@@ -88,15 +88,15 @@
     --chart-5: 27 87% 67%;
     --radius: 0.5rem;
     
-    /* Custom colors */
-    --gold: 24 89% 64%;
-    --gold-light: 24 89% 74%;
-    --gold-dark: 24 89% 54%;
-    --navy: 204 67% 30%;
-    --navy-light: 204 67% 40%;
-    --cream: 180 26% 89%;
-    --cream-dark: 180 26% 85%;
-    --terracotta: 24 89% 64%;
+    /* Custom colors - Elegant dark palette */
+    --gold: 36 75% 55%;
+    --gold-light: 36 75% 65%;
+    --gold-dark: 36 75% 45%;
+    --navy: 220 20% 12%;
+    --navy-light: 220 20% 18%;
+    --cream: 40 15% 90%;
+    --cream-dark: 40 15% 80%;
+    --terracotta: 15 60% 50%;
     
     /* Shadows */
     --shadow-soft: 0 2px 8px rgba(30, 67, 125, 0.1);

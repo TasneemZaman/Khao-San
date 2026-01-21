@@ -21,9 +21,24 @@ export function VideoBannerSection() {
   useEffect(() => {
     // Check if video exists
     if (videoRef.current) {
-      videoRef.current.addEventListener('error', () => {
+      const video = videoRef.current;
+      
+      video.addEventListener('error', () => {
         setUseVideo(false);
       });
+
+      // Loop only the first 14 seconds
+      const handleTimeUpdate = () => {
+        if (video.currentTime >= 14) {
+          video.currentTime = 0;
+        }
+      };
+
+      video.addEventListener('timeupdate', handleTimeUpdate);
+
+      return () => {
+        video.removeEventListener('timeupdate', handleTimeUpdate);
+      };
     }
   }, []);
 
@@ -121,8 +136,7 @@ export function VideoBannerSection() {
             playsInline
             className="absolute top-1/2 left-1/2 min-w-full min-h-full w-auto h-auto -translate-x-1/2 -translate-y-1/2 object-cover"
           >
-            <source src="/videos/banner-video.mp4" type="video/mp4" />
-            <source src="/videos/banner-video.webm" type="video/webm" />
+            <source src="/Khao%20San%20Video.mp4" type="video/mp4" />
           </video>
         ) : (
           <div className="banner-bg-image absolute inset-0 w-full h-full">

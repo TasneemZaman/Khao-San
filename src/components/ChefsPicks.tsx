@@ -6,7 +6,7 @@ import Image from "next/image";
 import type { StaticImageData } from "next/image";
 
 interface ChefsPick {
-  image: StaticImageData;
+  image: StaticImageData | string;
   label: string;
 }
 
@@ -223,7 +223,7 @@ export default function ChefsPicks({ picks }: ChefsPicksProps) {
               WebkitTextStroke: '1px rgba(255,255,255,0.3)'
             }}
           >
-            Chef's Picks
+            Chef&apos;s Picks
           </h2>
         </div>
       ) : (
@@ -233,7 +233,7 @@ export default function ChefsPicks({ picks }: ChefsPicksProps) {
             className="text-3xl md:text-4xl lg:text-5xl font-bold text-primary text-center mb-8"
             style={{ fontFamily: "'Good Brush', cursive" }}
           >
-            Chef's Picks
+            Chef&apos;s Picks
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
             {picks.map((pick, index) => (

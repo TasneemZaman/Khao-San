@@ -124,19 +124,19 @@ export function Preloader({ onComplete }: PreloaderProps) {
   return (
     <div
       ref={containerRef}
-      className="fixed top-0 left-0 w-full h-full bg-white z-[10000] flex flex-col justify-center items-center"
+      className="fixed top-0 left-0 w-full h-full bg-[#121212] z-[10000] flex flex-col justify-center items-center"
     >
       {/* Noise overlay */}
       <div className="preloader-noise" />
       
       {/* Logo container */}
-      <div className="relative z-[101] flex flex-col items-center">
+      <div className="relative z-[101] flex flex-col items-center px-4">
         {/* Logo V1 - Blue */}
         <img
           ref={logo1Ref}
           src="/fonts/KS Logo V1.png"
           alt="Khao San Logo V1"
-          className="absolute h-48 md:h-64 w-auto object-contain"
+          className="absolute h-24 sm:h-36 md:h-48 lg:h-64 w-auto object-contain max-w-[80vw]"
         />
         
         {/* Logo V2 - Teal */}
@@ -144,7 +144,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
           ref={logo2Ref}
           src="/fonts/KS Logo V2.png"
           alt="Khao San Logo V2"
-          className="absolute h-48 md:h-64 w-auto object-contain"
+          className="absolute h-24 sm:h-36 md:h-48 lg:h-64 w-auto object-contain max-w-[80vw]"
         />
         
         {/* Main Logo - Orange */}
@@ -152,13 +152,13 @@ export function Preloader({ onComplete }: PreloaderProps) {
           ref={logo3Ref}
           src="/fonts/KS Logo Main.png"
           alt="Khao San Logo"
-          className="h-48 md:h-64 w-auto object-contain"
+          className="h-24 sm:h-36 md:h-48 lg:h-64 w-auto object-contain max-w-[80vw]"
         />
         
         {/* Tagline with typing effect */}
         <div
           ref={taglineRef}
-          className="mt-12 opacity-0"
+          className="mt-6 sm:mt-8 md:mt-12 opacity-0 w-full max-w-[90vw] sm:max-w-none"
         >
           <div className="tagline-text">
             {typedText}

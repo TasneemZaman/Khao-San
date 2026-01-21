@@ -171,7 +171,7 @@ export function Navbar() {
 
         {/* Right Navigation */}
         <nav className="hidden md:flex items-center justify-start gap-8 flex-1">
-          <AnimatedNavLink href="/about" delay={0.5} isScrolled={isScrolled}>About</AnimatedNavLink>
+          <AnimatedNavLink href="/reservation" delay={0.5} isScrolled={isScrolled}>Reserve</AnimatedNavLink>
           <AnimatedNavLink href="tel:+8801234567890" isExternal delay={0.6} isScrolled={isScrolled}>Contact</AnimatedNavLink>
         </nav>
       </div>
@@ -201,11 +201,11 @@ export function Navbar() {
                 Visit
               </Link>
               <Link
-                href="/about"
+                href="/reservation"
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="font-body text-foreground hover:text-muted-foreground transition-colors py-2 text-lg uppercase tracking-wider"
               >
-                About
+                Reserve
               </Link>
               <a
                 href="tel:+8801234567890"

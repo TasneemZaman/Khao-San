@@ -65,9 +65,9 @@ export const SocialFeedSection = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="font-headline text-5xl md:text-6xl lg:text-7xl text-primary mb-4"
+            className="font-headline text-5xl md:text-6xl lg:text-7xl mb-4"
           >
-            On the <span className="text-secondary">Feed</span>
+            <span style={{ color: '#263c6d' }}>On the</span> <span className="text-secondary">Feed</span>
           </motion.h2>
 
           <motion.p
@@ -76,7 +76,7 @@ export const SocialFeedSection = () => {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="font-body text-foreground/80 text-lg md:text-xl max-w-2xl mx-auto"
           >
-            See what's happening at Khao San - follow us for daily specials, events, and behind-the-scenes moments
+            See what&apos;s happening at Khao San - follow us for daily specials, events, and behind-the-scenes moments
           </motion.p>
         </div>
 
@@ -91,45 +91,45 @@ export const SocialFeedSection = () => {
               className="group relative bg-card rounded-2xl overflow-hidden shadow-soft hover:shadow-elevated transition-all duration-300 hover:-translate-y-2"
             >
               {/* Image Container */}
-              <div className="relative aspect-square overflow-hidden">
+                <div className="relative aspect-square overflow-hidden">
                 <Image
                   src={post.image}
                   alt={`Social media post ${index + 1}`}
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                  width={640}
-                  height={640}
                 />
                 
                 {/* Overlay on hover */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                   <div className="absolute bottom-0 left-0 right-0 p-4">
-                    <p className="text-white text-sm font-body mb-3 line-clamp-2">
-                      {post.caption}
-                    </p>
-                    
-                    {/* Social Stats */}
-                    <div className="flex items-center gap-4 text-white/90">
-                      <div className="flex items-center gap-1">
-                        <Heart className="w-4 h-4" />
-                        <span className="text-xs">{post.likes}</span>
-                      </div>
-                      <div className="flex items-center gap-1">
-                        <MessageCircle className="w-4 h-4" />
-                        <span className="text-xs">{post.comments}</span>
-                      </div>
+                  <p className="text-white text-sm font-body mb-3 line-clamp-2">
+                    {post.caption}
+                  </p>
+                  
+                  {/* Social Stats */}
+                  <div className="flex items-center gap-4 text-white/90">
+                    <div className="flex items-center gap-1">
+                    <Heart className="w-4 h-4" />
+                    <span className="text-xs">{post.likes}</span>
                     </div>
+                    <div className="flex items-center gap-1">
+                    <MessageCircle className="w-4 h-4" />
+                    <span className="text-xs">{post.comments}</span>
+                    </div>
+                  </div>
                   </div>
                 </div>
 
                 {/* Platform Icon Badge */}
                 <div className="absolute top-3 right-3 bg-white/90 backdrop-blur-sm p-2 rounded-full shadow-lg">
                   {post.platform === "instagram" ? (
-                    <Instagram className="w-4 h-4 text-pink-600" />
+                  <Instagram className="w-4 h-4 text-pink-600" />
                   ) : (
-                    <Facebook className="w-4 h-4 text-blue-600" />
+                  <Facebook style={{ color: "#263c6d" }} className="w-4 h-4" />
                   )}
                 </div>
-              </div>
+                </div>
 
               {/* Quick interaction bar (visible on mobile, hover on desktop) */}
               <div className="lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-300 p-3 bg-card/95 backdrop-blur-sm">
